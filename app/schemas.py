@@ -35,7 +35,16 @@ class AnalisisIA(BaseModel):
 
     Si el modelo devuelve algo que no cumple este esquema, Pydantic lo rechaza.
     """
-    categoria: Literal["seguridad", "acceso", "rendimiento", "facturacion", "otro"]
+    categoria: Literal["seguridad", "acceso", "rendimiento", "facturacion", "red", "otro"] = Field(
+        description=(
+            "seguridad: ataques, phishing, malware, cuentas hackeadas o accesos sospechosos. "
+            "acceso: problemas de usuario, contraseña, permisos o cuentas bloqueadas. "
+            "rendimiento: el sistema anda lento, se cuelga o está caído. "
+            "facturacion: cobros, facturas, pagos o reintegros. "
+            "red: problemas de conexión a internet, VPN, wifi o red interna. "
+            "otro: cualquier caso que no encaje en las anteriores."
+        )
+    )
     prioridad: Literal["baja", "media", "alta", "critica"]
     resumen: str = Field(max_length=300)
     accion_sugerida: str = Field(max_length=500)
